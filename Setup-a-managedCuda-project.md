@@ -1,7 +1,7 @@
-You need: Microsoft Visual Studio 201x, Nvidia Cuda Toolkit 7.0, Nvidia Parallel Nsight for debugging and of course managedCuda.
+You need: Microsoft Visual Studio 201x, Nvidia Cuda Toolkit 7.5, Nvidia Parallel Nsight for debugging and of course managedCuda.
 
 - Create a normal C# project (library, WinForms, WPF, etc.). 
-- Add a new CudaRuntime 7.0 project to the solution.
+- Add a new CudaRuntime 7.5 project to the solution.
 ![newCudaProject](newCudaProject_2.png)
 - Delete the entire Cuda sample code. To enable proper IntelliSense functionality you need to include the following header files to your *.cu file (from toolkit-include folder): 
 ```
@@ -38,7 +38,7 @@ extern "C"
 ```
 - You can also omit ‘extern “C”’ in order to use templated kernels. But then kernel names get mangled (“_Z18GMMReductionKernelILi4ELb1EEviPfiPK6uchar4iPhiiiPj” instead of  “GMMReductionKernel”. To look up the right mangled name open the compiled ptx file with a text editor). To load a kernel you need the full mangled name. 
 
-- Change the following project properties of the CudaRuntime 7.0 project:
+- Change the following project properties of the CudaRuntime 7.5 project:
   - General: 
       - Output directory: Set it to the source file directory of the C# project 
       - Application type: help application. This avoids a call to the VisualC++ compiler (we have no C++ host code), no C++ output will be created. 
