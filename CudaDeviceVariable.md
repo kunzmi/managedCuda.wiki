@@ -2,21 +2,26 @@ A CudaDeviceVariable (and its variations) object represents allocated memory on 
 
 Example code:
 ```
-//One kernel per cu file:
-CudaKernel kernel = ctx.LoadKernel(@"path\to\kernel.ptx", "kernelname");
-kernel.GridDimensions = new dim3(1, 1, 1);
-kernel.BlockDimensions = new dim3(16, 16),
+CudaDeviceVariable<float> data_d = new CudaDeviceVariable<float>(256);
+float[] data_h = new float[256];
 
-//Multiple kernels per cu file:
-CUmodule cumodule = ctx.LoadModule(@"path\to\kernel.ptx");
-CudaKernel kernel1 = new CudaKernel("kernel1", cumodule, ctx)
+for (int i = 0; i < 256; i++)
 {
-	GridDimensions = new dim3(1, 1, 1),
-	BlockDimensions = new dim3(16, 16),
-};
-CudaKernel kernel2 = new CudaKernel("kernel2", cumodule, ctx)
+	data_h[i] = i;
+}
+
+data_d.CopyToDevice(data_h);
+
+//using direct assignments:
+float[] data2_h = new float[256];
+
+for (int i = 0; i < 256; i++)
 {
-	GridDimensions = new dim3(1, 1, 1),
-	BlockDimensions = new dim3(16, 16),
-};
+	data2_h[i] = i;
+}
+CudaDeviceVariable<float> data2_d = data2_h;
+
+//access elements directly:
+float value = data_d[5];
+data_d[5] = value - 1.0f;
 ```
